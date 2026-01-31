@@ -1,0 +1,17 @@
+---
+- name: Include tasks for supported operating systems
+  include_tasks: _main.yml
+  when:
+    - ansible_os_family == "RedHat"
+
+- name: Copy slack_notify.sh.j2 to /etc/fail2ban/slack_notify/slack_notify.sh
+  template:
+    src: slack_notify.sh.j2
+    dest: /etc/fail2ban/slack_notify.sh
+    mode: 0755
+    owner: root
+    group: root
+  notify:
+    - restart fail2ban
+
+

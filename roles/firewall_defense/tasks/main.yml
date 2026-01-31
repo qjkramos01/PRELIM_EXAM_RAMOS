@@ -1,0 +1,23 @@
+---
+- name: Install UFW
+  apt:
+    name: ufw
+    state: present
+
+- name: Set default policy to deny incoming
+  ufw:
+    direction: incoming
+    policy: deny
+
+- name: Allow SSH with Rate limiting
+  ufw:
+    rule: limit
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ allowed_ports }}"
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+
+# tasks file for roles/firewall_defense

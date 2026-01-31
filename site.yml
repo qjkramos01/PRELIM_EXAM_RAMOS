@@ -1,0 +1,9 @@
+---
+
+- name: Apply security Baselines
+  hosts: all
+  become: yes
+
+
+  roles:
+    - firewall_defense

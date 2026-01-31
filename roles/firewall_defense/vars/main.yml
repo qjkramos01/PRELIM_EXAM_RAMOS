@@ -1,0 +1,6 @@
+---
+
+allowed_ports:
+  - 22 #SSH
+  - 80 #HTTP
+# vars file for roles/firewall_defense

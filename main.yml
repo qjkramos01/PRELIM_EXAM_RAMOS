@@ -1,0 +1,12 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+    - name: ensure apache2 is at the latest version
+      apt: name=apache2 state=latest
+    - name: start apache2
+      service:
+          name: apache2
+          state: started
+
